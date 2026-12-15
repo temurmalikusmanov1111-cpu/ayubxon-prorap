@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AYUBXON-PRORAP</title>
+<style>
+:root{--bg:#f3f6f5;--panel:#fff;--ink:#172a25;--muted:#71817b;--green:#176b52;--green2:#e7f3ee;--line:#e3eae6;--red:#c34c4c;--amber:#a66b13;--shadow:0 8px 28px rgba(24,55,43,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.sidebar{width:250px;background:#153d32;color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:24px}.brand{display:flex;gap:12px;align-items:center;padding:0 8px}.brand-icon{width:42px;height:42px;border-radius:13px;background:#28634f;display:grid;place-items:center;font-size:22px}.brand strong{display:block;font-size:17px;letter-spacing:.4px}.brand small{color:#b8d1c6}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#c9ddd5;text-align:left;padding:12px;border-radius:10px;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#285747;color:#fff}.nav .ico{width:22px;text-align:center}.side-note{margin-top:auto;color:#b8d1c6;font-size:12px;padding:10px}.main{flex:1;min-width:0}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:5}.topbar h2{font-size:18px;margin:0}.user{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}.avatar{width:34px;height:34px;border-radius:50%;background:var(--green2);color:var(--green);display:grid;place-items:center;font-weight:700}.content{padding:28px;max-width:1400px;margin:auto}.welcome{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:24px}.welcome h1{font-size:26px;margin:0 0 5px}.welcome p{margin:0;color:var(--muted)}.date{color:var(--muted);font-size:13px;background:#fff;border:1px solid var(--line);padding:10px 13px;border-radius:10px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.stat{padding:18px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.stat-icon{width:34px;height:34px;border-radius:10px;background:var(--green2);display:grid;place-items:center}.stat strong{display:block;font-size:27px;margin-top:10px}.stat small{color:var(--muted)}.grid{display:grid;grid-template-columns:1.3fr .7fr;gap:18px}.panel{padding:20px;margin-bottom:18px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.panel h3{margin:0;font-size:16px}.muted{color:var(--muted)}.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--green);color:#fff;font-weight:600}.btn:hover{filter:brightness(.95)}.btn.light{background:var(--green2);color:var(--green)}.btn.gray{background:#eef1ef;color:#44554e}.btn.red{background:#fbeaea;color:var(--red)}.btn.small{padding:7px 10px;font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:600;background:#fbfcfb}tbody tr:last-child td{border-bottom:0}.pill{display:inline-block;border-radius:30px;padding:5px 9px;font-size:12px;font-weight:600}.pill.green{background:#e6f5ed;color:#23734e}.pill.red{background:#fceaea;color:#b94343}.pill.amber{background:#fff3dc;color:#94610e}.empty{text-align:center;padding:30px;color:var(--muted)}.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick button{padding:14px;border:1px solid var(--line);background:#fff;border-radius:12px;text-align:left;color:var(--ink)}.quick button span{display:block;font-size:21px;margin-bottom:8px}.quick button b{font-size:13px}.page{display:none}.page.active{display:block}.toolbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}.search{max-width:280px;width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#fff}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:var(--muted);font-weight:600}.field input,.field select,.field textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}.field textarea{min-height:75px;resize:vertical}.modal{position:fixed;inset:0;background:rgba(13,31,25,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.modal.show{display:flex}.modal-card{width:min(540px,100%);background:#fff;border-radius:16px;padding:22px;max-height:90vh;overflow:auto;box-shadow:0 20px 70px #0002}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h3{margin:0}.close{border:0;background:#f1f4f2;border-radius:8px;padding:6px 10px}.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.notice{background:#fff8e8;border:1px solid #f2dfb8;color:#79561b;padding:12px 14px;border-radius:10px;font-size:13px;margin-bottom:18px}.money-in{color:#23734e;font-weight:700}.money-out{color:#b94343;font-weight:700}.footer{color:var(--muted);font-size:12px;text-align:center;padding:18px}
+@media(max-width:900px){.sidebar{width:76px;padding:18px 10px}.brand{padding:0;justify-content:center}.brand>div:last-child,.nav .nav-text,.side-note{display:none}.nav button{justify-content:center;padding:13px}.nav .ico{font-size:19px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.content{padding:20px}}
+@media(max-width:560px){.sidebar{width:58px;padding:14px 6px}.topbar{padding:0 14px;height:60px}.content{padding:16px 12px}.welcome{display:block}.date{display:inline-block;margin-top:12px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:22px}.stat-top{font-size:11px}.stat-icon{width:29px;height:29px}.panel{padding:14px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.quick{gap:8px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-icon">🏗️</div><div><strong>AYUBXON-PRORAP</strong><small>Boshqaruv tizimi</small></div></div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span><span class="nav-text">Bosh sahifa</span></button>
+    <button data-page="workers"><span class="ico">👷</span><span class="nav-text">Ishchilar</span></button>
+    <button data-page="attendance"><span class="ico">🗓️</span><span class="nav-text">Davomat</span></button>
+    <button data-page="finance"><span class="ico">💳</span><span class="nav-text">Pul nazorati</span></button>
+    <button data-page="objects"><span class="ico">🏢</span><span class="nav-text">Obyektlar</span></button>
+    <button data-page="reports"><span class="ico">📊</span><span class="nav-text">Hisobotlar</span></button>
+  </nav>
+  <div class="side-note">Faqat prorab uchun<br>Ichki boshqaruv paneli</div>
+</aside>
+<main class="main">
+<header class="topbar"><h2 id="pageTitle">Bosh sahifa</h2><div class="user"><div class="avatar">P</div><span>Prorab / Administrator</span><button class="btn gray small" id="logoutButton" type="button">Chiqish</button></div></header>
+<div class="content">
+<section class="page active" id="dashboard">
+  <div class="welcome"><div><h1>Xush kelibsiz!</h1><p>Firma ishlarini bir joydan nazorat qiling.</p></div><div class="date" id="today"></div></div>
+  <div class="notice" id="cloudStatus" style="background:#e7f3ee;border-color:#c8e5d8;color:#176b52">☁️ Bulutli baza tekshirilmoqda...</div>
+  <div class="stats">
+    <div class="stat"><div class="stat-top"><span>Jami ishchilar</span><span class="stat-icon">👷</span></div><strong id="sWorkers">0</strong><small>Faol ishchilar</small></div>
+    <div class="stat"><div class="stat-top"><span>Bugun kelganlar</span><span class="stat-icon">✓</span></div><strong id="sPresent">0</strong><small>Davomat bo‘yicha</small></div>
+    <div class="stat"><div class="stat-top"><span>Jami berdim</span><span class="stat-icon">↗</span></div><strong id="sOut">0 so‘m</strong><small>Pul chiqimi</small></div>
+    <div class="stat"><div class="stat-top"><span>Jami oldim</span><span class="stat-icon">↙</span></div><strong id="sIn">0 so‘m</strong><small>Pul kirimi</small></div>
+  </div>
+  <div class="grid">
+    <div class="panel"><div class="panel-head"><h3>Bugungi davomat</h3><button class="btn light small" onclick="showPage('attendance')">Davomatga o‘tish</button></div><div id="dashAttendance"></div></div>
+    <div class="panel"><div class="panel-head"><h3>Tezkor amallar</h3></div><div class="quick">
+      <button onclick="openWorker()"><span>➕</span><b>Ishchi qo‘shish</b></button>
+      <button onclick="showPage('attendance')"><span>🗓️</span><b>Davomat belgilash</b></button>
+      <button onclick="openFinance()"><span>💵</span><b>Pul operatsiyasi</b></button>
+      <button onclick="openObject()"><span>🏢</span><b>Obyekt qo‘shish</b></button>
+    </div></div>
+  </div>
+  <div class="panel"><div class="panel-head"><h3>Oxirgi pul operatsiyalari</h3><button class="btn light small" onclick="showPage('finance')">Barchasi</button></div><div id="dashFinance"></div></div>
+</section>
+<section class="page" id="workers">
+  <div class="panel"><div class="panel-head"><h3>Ishchilar ro‘yxati</h3><button class="btn" onclick="openWorker()">＋ Ishchi qo‘shish</button></div><div class="toolbar"><input class="search" id="workerSearch" placeholder="Ism yoki telefon bo‘yicha qidirish" oninput="renderWorkers()"><span class="muted" id="workerCount"></span></div><div id="workersTable"></div></div>
+</section>
+<section class="page" id="attendance">
+  <div class="panel"><div class="panel-head"><h3>Kunlik davomat</h3><button class="btn light" onclick="setToday()">Bugun</button></div><div class="toolbar"><input type="date" class="search" id="attDate" onchange="renderAttendance()"><span class="muted">Holatni prorab belgilaydi</span></div><div id="attendanceTable"></div></div>
+</section>
+<section class="page" id="finance">
+  <div class="panel"><div class="panel-head"><h3>Pul kirim-chiqimi</h3><button class="btn" onclick="openFinance()">＋ Operatsiya qo‘shish</button></div><div class="stats" style="margin:0 0 15px"><div class="stat"><div class="stat-top">Jami berdim</div><strong id="finOut">0</strong></div><div class="stat"><div class="stat-top">Jami oldim</div><strong id="finIn">0</strong></div><div class="stat"><div class="stat-top">Qoldiq (kirim − chiqim)</div><strong id="finBalance">0</strong></div><div class="stat"><div class="stat-top">Operatsiyalar</div><strong id="finCount">0</strong></div></div><div class="toolbar"><input class="search" id="financeSearch" placeholder="Izoh, ism bo‘yicha qidirish" oninput="renderFinance()"><select class="search" id="financeFilter" onchange="renderFinance()"><option value="all">Barcha operatsiyalar</option><option value="in">Pul oldim</option><option value="out">Pul berdim</option></select></div><div id="financeTable"></div></div>
+</section>
+<section class="page" id="objects">
+  <div class="panel"><div class="panel-head"><h3>Qurilish obyektlari</h3><button class="btn" onclick="openObject()">＋ Obyekt qo‘shish</button></div><div id="objectsTable"></div></div>
+</section>
+<section class="page" id="reports">
+  <div class="panel">
+    <div class="panel-head" style="flex-wrap:wrap"><h3>Kunlik hisobot</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="exportDailyExcel()">⬇ Excel hisobot</button><button class="btn light" onclick="exportAttendanceExcel()">⬇ Davomat</button><button class="btn light" onclick="exportPaymentsExcel()">⬇ Pul oldi-berdi</button><button class="btn light" onclick="window.print()">Chop etish / PDF</button></div></div>
+    <div class="toolbar"><input type="date" class="search" id="reportDate" onchange="renderReports()"><span class="muted">Tanlangan kun bo‘yicha davomat va har bir pul amali alohida chiqadi.</span></div>
+    <div id="reportContent"></div>
+  </div>
+</section>
+<div class="footer">AYUBXON-PRORAP · Hisobotlar va bulutli saqlash</div>
+</div>
+</main>
+</div>
+
+<div id="loginGate" style="position:fixed;inset:0;background:#f3f6f5;z-index:100;display:flex;align-items:center;justify-content:center;padding:18px">
+  <div style="width:min(420px,100%);background:white;border:1px solid #e3eae6;border-radius:18px;padding:26px;box-shadow:0 15px 45px #153d3218">
+    <div style="font-size:34px;text-align:center">🏗️</div>
+    <h2 style="text-align:center;margin:8px 0 4px">AYUBXON-PRORAP</h2>
+    <p style="text-align:center;color:#71817b;font-size:13px;margin:0 0 22px">Administrator kirishi</p>
+    <div class="field"><label>Email</label><input id="loginEmail" type="email" autocomplete="username" placeholder="Admin email"></div>
+    <div class="field" style="margin-top:12px"><label>Parol</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Parolingiz"></div>
+    <label style="display:flex;align-items:center;gap:9px;margin-top:14px;font-size:13px;color:#52645c"><input id="rememberAdmin" type="checkbox" style="width:16px;height:16px"> Administratorni eslab qolish</label>
+    <button class="btn" id="loginButton" style="width:100%;margin-top:18px">Tizimga kirish</button>
+    <p id="loginMessage" style="font-size:12px;color:#b94343;margin:12px 0 0"></p>
+    <p style="font-size:11px;color:#71817b;margin-top:16px">Faqat ruxsat berilgan administrator hisobidan foydalaning.</p>
+  </div>
+</div>
+
+<div class="modal" id="modal"><div class="modal-card"><div class="modal-head"><h3 id="modalTitle">Yangi ma’lumot</h3><button class="close" onclick="closeModal()">✕</button></div><div id="modalBody"></div><div class="modal-foot"><button class="btn gray" onclick="closeModal()">Bekor qilish</button><button class="btn" id="modalSave">Saqlash</button></div></div></div>
+<script>
+const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10);
+let db=JSON.parse(localStorage.getItem('ayubxon_prorap_demo')||'{"workers":[],"attendance":[],"finance":[],"objects":[],"wageRecords":[]}');
+let supabaseClient=null, cloudReady=false, syncBusy=false, syncPending=false;
+function setCloudStatus(message,ok=true){
+  const el=$('cloudStatus');
+  if(el){el.textContent=(ok?'☁️ ':'⚠️ ')+message;el.style.background=ok?'#e7f3ee':'#fff3dc';el.style.borderColor=ok?'#c8e5d8':'#f2dfb8';el.style.color=ok?'#176b52':'#94610e';}
+}
+function save(){
+  localStorage.setItem('ayubxon_prorap_demo',JSON.stringify(db));
+  renderAll();
+  if(cloudReady) syncToCloud().catch(err=>{console.error(err);setCloudStatus('Bulutga saqlashda xato: '+(err.message||err),false);});
+}
+async function syncToCloud(){
+  if(!supabaseClient||!cloudReady)return;
+  if(syncBusy){syncPending=true;return;}
+  syncBusy=true;
+  try{
+    do{
+      syncPending=false;
+      if(db.objects.length){
+        const rows=db.objects.map(o=>({id:o.id,name:o.name,address:o.address||null,note:o.note||null}));
+        const {error}=await supabaseClient.from('objects').upsert(rows,{onConflict:'id'});if(error)throw error;
+      }
+      if(db.workers.length){
+        const rows=db.workers.map(w=>({id:w.id,full_name:w.name,phone:w.phone||null,profession:w.role||null,daily_rate:Number(w.pay)||0,is_active:!!w.active,object:w.object||null}));
+        const {error}=await supabaseClient.from('workers').upsert(rows,{onConflict:'id'});if(error)throw error;
+      }
+      if(db.attendance.length){
+        const rows=db.attendance.map(a=>({id:a.id,worker_id:a.workerId,work_date:a.date,status:['present','late','absent','excused'].includes(a.status)?a.status:'present',arrival_time:a.arrival||null,departure_time:a.left||null,note:a.note||null}));
+        const {error}=await supabaseClient.from('attendance').upsert(rows,{onConflict:'worker_id,work_date'});if(error)throw error;
+      }
+      if(db.finance.length){
+        const rows=db.finance.filter(f=>f.workerId).map(f=>({id:f.id,worker_id:f.workerId,operation_type:f.type==='in'?'received':'given',amount:Number(f.amount),operation_date:f.date,operation_time:f.time||'12:00:00',description:f.note||'Izoh kiritilmagan'}));
+        if(rows.length){const {error}=await supabaseClient.from('payments').upsert(rows,{onConflict:'id'});if(error)throw error;}
+      }
+      const wageRows=db.attendance.filter(a=>['present','late'].includes(a.status)).map(a=>{
+        const w=db.workers.find(x=>x.id===a.workerId);
+        return w?{worker_id:w.id,work_date:a.date,daily_rate:Number(a.dailyRateSnapshot??w.pay)||0}:null;
+      }).filter(Boolean);
+      if(wageRows.length){const {error}=await supabaseClient.from('wage_records').upsert(wageRows,{onConflict:'worker_id,work_date',ignoreDuplicates:true});if(error)throw error;}
+    }while(syncPending);
+    localStorage.setItem('ayubxon_prorap_demo',JSON.stringify(db));
+    setCloudStatus('Barcha o‘zgarishlar Supabase bazasiga saqlandi.',true);
+  }finally{syncBusy=false;}
+}
+async function loadFromCloud(){
+  const [wr,ar,pr,gr,ob]=await Promise.all([
+    supabaseClient.from('workers').select('*').order('id'),
+    supabaseClient.from('attendance').select('*').order('work_date'),
+    supabaseClient.from('payments').select('*').order('operation_date'),
+    supabaseClient.from('wage_records').select('*').order('work_date'),
+    supabaseClient.from('objects').select('*').order('id')
+  ]);
+  for(const x of [wr,ar,pr,gr,ob])if(x.error)throw x.error;
+  db.objects=ob.data.map(o=>({id:Number(o.id),name:o.name,address:o.address||'',note:o.note||''}));
+  db.workers=wr.data.map(w=>({id:Number(w.id),name:w.full_name,phone:w.phone||'',role:w.profession||'',pay:Number(w.daily_rate)||0,active:w.is_active,object:w.object||''}));
+  db.attendance=ar.data.map(a=>({id:Number(a.id),workerId:Number(a.worker_id),date:a.work_date,status:a.status,left:a.departure_time||'',arrival:a.arrival_time||'',note:a.note||''}));
+  db.finance=pr.data.map(f=>({id:Number(f.id),workerId:Number(f.worker_id),type:f.operation_type==='received'?'in':'out',date:f.operation_date,time:f.operation_time||'',amount:Number(f.amount),person:db.workers.find(w=>w.id===Number(f.worker_id))?.name||'',note:f.description||''}));
+  db.wageRecords=gr.data.map(g=>({workerId:Number(g.worker_id),date:g.work_date,rate:Number(g.daily_rate)}));
+  db.attendance.forEach(a=>{
+    const wage=db.wageRecords.find(x=>x.workerId===a.workerId&&x.date===a.date);
+    if(wage)a.dailyRateSnapshot=wage.rate;
+  });
+  localStorage.setItem('ayubxon_prorap_demo',JSON.stringify(db));
+  renderAll();
+  setCloudStatus('Supabase bilan ulanish muvaffaqiyatli. Ma’lumotlar bulutdan yuklandi.',true);
+}
+async function logoutApp(){
+  cloudReady=false;
+  if(supabaseClient) await supabaseClient.auth.signOut();
+  $('loginEmail').value='';$('loginPassword').value='';$('rememberAdmin').checked=false;
+  $('loginMessage').textContent='';
+  $('loginGate').style.display='flex';
+}
+async function startCloudApp(){
+  const URL='https://wjmfkncuyqamqpvmjrcm.supabase.co';
+  const KEY='sb_publishable_ymiOOu9w--fwFSXtKQk9cQ_lgEYfjrW';
+  if(!window.supabase){$('loginMessage').textContent='Supabase kutubxonasi yuklanmadi. Internet aloqasini tekshiring.';return;}
+  const authStorage={
+    getItem: async (key)=>localStorage.getItem(key)||sessionStorage.getItem(key),
+    setItem: async (key,value)=>{
+      if($('rememberAdmin')?.checked){localStorage.setItem(key,value);sessionStorage.removeItem(key);}
+      else {sessionStorage.setItem(key,value);localStorage.removeItem(key);}
+    },
+    removeItem: async (key)=>{localStorage.removeItem(key);sessionStorage.removeItem(key);}
+  };
+  supabaseClient=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:authStorage}});
+  $('logoutButton').onclick=async()=>{
+    if(!confirm('Tizimdan chiqmoqchimisiz?'))return;
+    cloudReady=false;
+    await supabaseClient.auth.signOut();
+    $('loginPassword').value='';
+    $('loginGate').style.display='flex';
+    $('loginMessage').textContent='Tizimdan chiqdingiz. Qayta kirish uchun parolni kiriting.';
+  };
+  $('loginButton').onclick=async()=>{
+    $('loginMessage').textContent='';
+    $('loginButton').disabled=true;$('loginButton').textContent='Tekshirilmoqda...';
+    try{
+      const {data,error}=await supabaseClient.auth.signInWithPassword({email:val('loginEmail'),password:$('loginPassword').value});
+      if(error)throw error;
+      const {data:profile,error:pe}=await supabaseClient.from('profiles').select('role,full_name').eq('user_id',data.user.id).maybeSingle();
+      if(pe)throw pe;
+      if(!profile||profile.role!=='admin'){await supabaseClient.auth.signOut();throw new Error('Bu hisob administrator sifatida ro‘yxatdan o‘tmagan.')}
+      await loadFromCloud();
+      cloudReady=true;
+      $('loginGate').style.display='none';
+     }catch(e){
+      const msg=e.message||'Kirishda xatolik yuz berdi.';
+      $('loginMessage').textContent=msg.includes('column workers.object')||msg.includes('objects')?
+        'Baza ustunlari yoki objects jadvali sozlanmagan. SQL sozlash bosqichini bajaring. '+msg:msg;
+    }
+    finally{$('loginButton').disabled=false;$('loginButton').textContent='Tizimga kirish'}
+  };
+  // Eslab qolish belgilangan bo'lsa, Supabase sessiyasi keyingi tashrifda tiklanadi.
+  const {data:{session}}=await supabaseClient.auth.getSession();
+  if(session){
+    try{
+      const {data:profile,error}=await supabaseClient.from('profiles').select('role').eq('user_id',session.user.id).maybeSingle();
+      if(error)throw error;
+      if(profile?.role==='admin'){
+        await loadFromCloud();cloudReady=true;$('loginGate').style.display='none';
+      } else {
+        await supabaseClient.auth.signOut();
+      }
+    }catch(e){$('loginMessage').textContent='Saqlangan kirishni tekshirishda xato: '+e.message}
+  }
+}
+function money(n){return String(Math.round(Number(n)||0))+' so‘m'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));const names={dashboard:'Bosh sahifa',workers:'Ishchilar',attendance:'Davomat',finance:'Pul nazorati',objects:'Obyektlar',reports:'Hisobotlar'};$('pageTitle').textContent=names[id];renderAll()}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function openModal(title,body,onSave){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;['wPay','fAmount'].forEach(bindSumInput);$('modalSave').onclick=()=>{if(onSave()!==false)closeModal()};$('modal').classList.add('show')}
+function closeModal(){$('modal').classList.remove('show')}
+function val(id){return $(id).value.trim()}
+function sumVal(id){
+  // So'm summalarida nuqta, vergul va bo'sh joy minglik ajratgichi sifatida olib tashlanadi.
+  // Masalan: 11.000 yoki 11,000 yoki 11 000 -> 11000.
+  return Number($(id).value.replace(/[^0-9]/g,''))||0;
+}
+function bindSumInput(id){
+  const el=$(id); if(!el)return;
+  el.setAttribute('inputmode','numeric');
+  el.setAttribute('autocomplete','off');
+  el.addEventListener('input',()=>{el.value=el.value.replace(/[^0-9.,\s]/g,'')});
+}
+function openWorker(){openModal('Yangi ishchi',`<div class="form-grid"><div class="field"><label>F.I.Sh. *</label><input id="wName" placeholder="Masalan: Aliyev Vali"></div><div class="field"><label>Telefon</label><input id="wPhone" placeholder="+998"></div><div class="field"><label>Lavozimi / kasbi</label><input id="wRole" placeholder="Masalan: suvoqchi"></div><div class="field"><label>Kunlik ish haqi (so‘m)</label><input id="wPay" type="text" inputmode="numeric" placeholder="150000"></div><div class="field full"><label>Obyekt</label><select id="wObject"><option value="">Tanlanmagan</option>${db.objects.map(o=>`<option>${esc(o.name)}</option>`).join('')}</select></div></div>`,()=>{if(!val('wName')){alert('Ishchi F.I.Sh. ni kiriting');return false}db.workers.push({id:Date.now(),name:val('wName'),phone:val('wPhone'),role:val('wRole'),pay:sumVal('wPay'),object:val('wObject'),active:true});save()})}
+function editWorker(id){const w=db.workers.find(x=>x.id===id);if(!w)return;openModal('Ishchini tahrirlash',`<div class="form-grid"><div class="field full"><label>F.I.Sh. *</label><input id="wName" value="${esc(w.name)}"></div><div class="field"><label>Telefon</label><input id="wPhone" value="${esc(w.phone)}"></div><div class="field"><label>Kasbi</label><input id="wRole" value="${esc(w.role)}"></div><div class="field"><label>Kunlik ish haqi</label><input id="wPay" type="text" inputmode="numeric" value="${w.pay}"></div><div class="field"><label>Holati</label><select id="wActive"><option value="true" ${w.active?'selected':''}>Faol</option><option value="false" ${!w.active?'selected':''}>Faol emas</option></select></div></div>`,()=>{if(!val('wName'))return false;Object.assign(w,{name:val('wName'),phone:val('wPhone'),role:val('wRole'),pay:sumVal('wPay'),active:val('wActive')==='true'});save()})}
+function renderWorkers(){let q=($('workerSearch')?.value||'').toLowerCase(),a=db.workers.filter(w=>(w.name+' '+w.phone+' '+w.role).toLowerCase().includes(q));$('workerCount').textContent=`Jami: ${a.length}`;$('workersTable').innerHTML=a.length?`<div class="table-wrap"><table><thead><tr><th>№</th><th>F.I.Sh.</th><th>Telefon</th><th>Kasbi</th><th>Kunlik haq</th><th>Obyekt</th><th>Holat</th><th>Amal</th></tr></thead><tbody>${a.map((w,i)=>`<tr><td>${i+1}</td><td><b>${esc(w.name)}</b></td><td>${esc(w.phone||'—')}</td><td>${esc(w.role||'—')}</td><td>${money(w.pay)}</td><td>${esc(w.object||'—')}</td><td><span class="pill ${w.active?'green':'red'}">${w.active?'Faol':'Faol emas'}</span></td><td><button class="btn light small" onclick="workerAccount(${w.id})">Hisob-kitob</button> <button class="btn light small" onclick="editWorker(${w.id})">Tahrirlash</button> <button class="btn red small" onclick="deleteWorker(${w.id})">O‘chirish</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Hozircha ishchilar yo‘q. “Ishchi qo‘shish” tugmasini bosing.</div>'}
+async function deleteWorker(id){
+  const w=db.workers.find(x=>x.id===id);if(!w)return;
+  const hasHistory=db.attendance.some(a=>a.workerId===id)||db.finance.some(f=>f.workerId===id)||(db.wageRecords||[]).some(g=>g.workerId===id);
+  if(hasHistory){
+    if(confirm('Bu ishchining davomat yoki pul tarixi mavjud. Tarixni saqlab, ishchini faol bo‘lmaganlar ro‘yxatiga o‘tkazamizmi?')){
+      w.active=false;save();
+    }
+    return;
+  }
+  if(!confirm('Ishchini butunlay o‘chirishni tasdiqlaysizmi?'))return;
+  try{
+    if(cloudReady&&supabaseClient){
+      const {error}=await supabaseClient.from('workers').delete().eq('id',id);
+      if(error)throw error;
+    }
+    db.workers=db.workers.filter(x=>x.id!==id);save();
+  }catch(e){alert('Ishchini o‘chirishda xato: '+e.message)}
+}
+function setToday(){$('attDate').value=today();renderAttendance()}
+function markAttendance(workerId,status){let date=$('attDate').value||today(),a=db.attendance.find(x=>x.workerId===workerId&&x.date===date);if(a){a.status=status;if(['present','late'].includes(status)){const w=db.workers.find(x=>x.id===workerId);a.dailyRateSnapshot=a.dailyRateSnapshot??Number(w?.pay||0);}}else {const w=db.workers.find(x=>x.id===workerId);db.attendance.push({id:Date.now(),workerId,date,status,dailyRateSnapshot:['present','late'].includes(status)?Number(w?.pay||0):0,arrival:['present','late'].includes(status)?new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):''});}save()}
+function renderAttendance(){let date=$('attDate').value||today();$('attDate').value=date;let workers=db.workers.filter(w=>w.active);$('attendanceTable').innerHTML=workers.length?`<div class="table-wrap"><table><thead><tr><th>№</th><th>Ishchi</th><th>Kasbi</th><th>Kelish holati</th><th>Ketish holati</th></tr></thead><tbody>${workers.map((w,i)=>{let a=db.attendance.find(x=>x.workerId===w.id&&x.date===date),s=a?.status||'unset';return `<tr><td>${i+1}</td><td><b>${esc(w.name)}</b></td><td>${esc(w.role||'—')}</td><td><select class="search" style="min-width:145px" onchange="markAttendance(${w.id},this.value)"><option value="unset" ${s==='unset'?'selected':''}>Belgilanmagan</option><option value="present" ${s==='present'?'selected':''}>Keldi</option><option value="late" ${s==='late'?'selected':''}>Kechikdi</option><option value="absent" ${s==='absent'?'selected':''}>Kelmagan</option><option value="excused" ${s==='excused'?'selected':''}>Sababli</option></select></td><td>${a?.left?`<span class="pill green">Ketdi · ${esc(a.left)}</span>`:`<button class="btn light small" onclick="markLeft(${w.id})">Ishdan ketdi</button>`}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Avval ishchilar ro‘yxatiga ishchi kiriting.</div>'}
+function markLeft(id){let date=$('attDate').value||today(),a=db.attendance.find(x=>x.workerId===id&&x.date===date);if(!a){a={id:Date.now(),workerId:id,date,status:'present',dailyRateSnapshot:Number(db.workers.find(w=>w.id===id)?.pay||0),arrival:new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};db.attendance.push(a)}a.left=new Date().toLocaleTimeString('uz-UZ',{hour:'2-digit',minute:'2-digit'});save()}
+
+function workerLedger(w){
+  // Har bir ishlagan kun uchun o'sha kundagi stavkani hisoblaymiz.
+  // Oldingi wage_records bo'lsa, u birinchi o'rinda; bo'lmasa davomatdagi snapshot,
+  // undan keyin ishchining hozirgi kunlik stavkasi ishlatiladi.
+  const worked=db.attendance.filter(a=>a.workerId===w.id&&['present','late'].includes(a.status));
+  const savedWages=db.wageRecords||[];
+  const dailyBreakdown=worked.map(a=>{
+    const saved=savedWages.find(x=>x.workerId===w.id&&x.date===a.date);
+    const rate=saved?Number(saved.rate||0):Number(a.dailyRateSnapshot??w.pay)||0;
+    return {date:a.date,rate};
+  });
+  const days=worked.length;
+  const earned=dailyBreakdown.reduce((sum,x)=>sum+x.rate,0);
+  // Faqat shu ishchiga biriktirilgan "pul berdim" operatsiyalari ayriladi.
+  const paid=db.finance.filter(f=>f.type==='out'&&Number(f.workerId)===Number(w.id))
+    .reduce((sum,f)=>sum+Number(f.amount||0),0);
+  return {days,earned,paid,balance:earned-paid,dailyBreakdown};
+}
+function workerAccount(id){
+  const w=db.workers.find(x=>x.id===id);if(!w)return;
+  const l=workerLedger(w);
+  openModal('Ishchi hisob-kitobi',`
+    <div style="margin-bottom:14px"><b style="font-size:17px">${esc(w.name)}</b><div class="muted">${esc(w.role||'Kasbi ko‘rsatilmagan')} · Kunlik haq: ${money(w.pay)}</div></div>
+    <div class="stats" style="grid-template-columns:1fr 1fr;margin-bottom:14px">
+      <div class="stat"><div class="stat-top">Ishlagan kun</div><strong>${l.days}</strong></div>
+      <div class="stat"><div class="stat-top">Hisoblangan haq</div><strong style="font-size:19px">${money(l.earned)}</strong></div>
+      <div class="stat"><div class="stat-top">Berilgan pul</div><strong style="font-size:19px">${money(l.paid)}</strong></div>
+      <div class="stat"><div class="stat-top">Qolgan haq / qarz</div><strong style="font-size:19px;color:${l.balance>0?'#b94343':'#23734e'}">${money(l.balance)}</strong></div>
+    </div>
+    <div class="notice">Hisoblash: har bir ishlagan kunning o'z stavkasi qo'shiladi, shu ishchiga berilgan barcha to'lovlar ayriladi.</div>
+    <div style="margin:12px 0"><b style="font-size:13px">Ishlangan kunlar hisob-kitobi</b>
+      <div class="table-wrap"><table><thead><tr><th>Sana</th><th>Kunlik haq</th></tr></thead><tbody>${l.dailyBreakdown.map(d=>`<tr><td>${esc(d.date)}</td><td>${money(d.rate)}</td></tr>`).join('')||'<tr><td colspan="2">Ishlangan kunlar yo‘q</td></tr>'}</tbody></table></div>
+    </div>
+    <div class="field"><label>Izoh</label><div class="muted">Hisoblangan haq − ishchiga berilgan pul = qolgan haq. Masalan: 3 kun × 100 000 − 100 000 = 200 000 so‘m.</div></div>
+  `,()=>true);
+  $('modalSave').textContent='Yopish';
+  const foot=$('modalSave').parentElement;
+  const payBtn=document.createElement('button');payBtn.className='btn';payBtn.textContent='＋ Pul berish';
+  payBtn.onclick=()=>{closeModal();openWorkerPayment(w.id)};
+  foot.insertBefore(payBtn,$('modalSave'));
+}
+function openWorkerPayment(workerId){
+  const w=db.workers.find(x=>x.id===workerId);if(!w)return;
+  openModal('Ishchiga pul berish',`
+    <div class="notice"><b>${esc(w.name)}</b> · Qolgan ish haqi: <b>${money(workerLedger(w).balance)}</b></div>
+    <div class="form-grid">
+      <div class="field"><label>Sana</label><input id="fDate" type="date" value="${today()}"></div>
+      <div class="field"><label>Berilgan summa (so‘m) *</label><input id="fAmount" type="text" inputmode="numeric" placeholder="500000"></div>
+      <div class="field full"><label>Izoh</label><textarea id="fNote" placeholder="Avans yoki ish haqi"></textarea></div>
+    </div>
+  `,()=>{
+    if(!(Number(val('fAmount'))>0)){alert('To‘g‘ri summani kiriting');return false}
+    db.finance.unshift({id:Date.now(),type:'out',date:val('fDate'),amount:sumVal('fAmount'),workerId:w.id,person:w.name,note:val('fNote')||'Ish haqi / avans'});
+    save();
+  });
+}
+function openFinance(){openModal('Pul operatsiyasi',`<div class="form-grid"><div class="field"><label>Operatsiya turi *</label><select id="fType"><option value="out">Pul berdim (chiqim)</option><option value="in">Pul oldim (kirim)</option></select></div><div class="field"><label>Sana</label><input id="fDate" type="date" value="${today()}"></div><div class="field"><label>Summa (so‘m) *</label><input id="fAmount" type="text" inputmode="numeric" placeholder="500000"></div><div class="field"><label>Kimga / kimdan</label><select id="fPerson"><option value="">Ishchini tanlang</option>${db.workers.map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join('')}</select></div><div class="field full"><label>Izoh</label><textarea id="fNote" placeholder="Masalan: Vali uchun 3 kunlik avans"></textarea></div></div>`,()=>{if(!val('fPerson')){alert('Pul operatsiyasi uchun ishchini tanlang');return false}if(!(sumVal('fAmount')>0)){alert('To‘g‘ri summani kiriting');return false}db.finance.unshift({id:Date.now(),type:val('fType'),date:val('fDate'),time:new Date().toLocaleTimeString('uz-UZ',{hour:'2-digit',minute:'2-digit'}),amount:sumVal('fAmount'),workerId:Number(val('fPerson')),person:(db.workers.find(w=>w.id===Number(val('fPerson')))?.name||''),note:val('fNote')});save()})}
+function renderFinance(){let q=($('financeSearch')?.value||'').toLowerCase(),f=$('financeFilter')?.value||'all',a=db.finance.filter(x=>(f==='all'||x.type===f)&&(x.person+' '+x.note).toLowerCase().includes(q));let inc=db.finance.filter(x=>x.type==='in').reduce((s,x)=>s+x.amount,0),out=db.finance.filter(x=>x.type==='out').reduce((s,x)=>s+x.amount,0);$('finOut').textContent=money(out);$('finIn').textContent=money(inc);$('finBalance').textContent=money(inc-out);$('finCount').textContent=db.finance.length;$('financeTable').innerHTML=a.length?`<div class="table-wrap"><table><thead><tr><th>Sana</th><th>Tur</th><th>Kimga / kimdan</th><th>Izoh</th><th>Summa</th><th></th></tr></thead><tbody>${a.map(x=>`<tr><td>${esc(x.date)}</td><td><span class="pill ${x.type==='in'?'green':'red'}">${x.type==='in'?'Pul oldim':'Pul berdim'}</span></td><td>${esc(x.person||'—')}</td><td>${esc(x.note||'—')}</td><td class="${x.type==='in'?'money-in':'money-out'}">${x.type==='in'?'+':'−'} ${money(x.amount)}</td><td><button class="btn red small" onclick="deleteFinance(${x.id})">O‘chirish</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Pul operatsiyalari hali kiritilmagan.</div>'}
+async function deleteFinance(id){
+  if(!confirm('Ushbu operatsiyani o‘chirasizmi?'))return;
+  try{
+    if(cloudReady&&supabaseClient){const {error}=await supabaseClient.from('payments').delete().eq('id',id);if(error)throw error;}
+    db.finance=db.finance.filter(x=>x.id!==id);save();
+  }catch(e){alert('Pul operatsiyasini o‘chirishda xato: '+e.message)}
+}
+function openObject(){openModal('Yangi obyekt',`<div class="form-grid"><div class="field full"><label>Obyekt nomi *</label><input id="oName" placeholder="Masalan: 12-maktab qurilishi"></div><div class="field full"><label>Manzil</label><input id="oAddress" placeholder="Viloyat, tuman, manzil"></div><div class="field full"><label>Izoh</label><textarea id="oNote"></textarea></div></div>`,()=>{if(!val('oName')){alert('Obyekt nomini kiriting');return false}db.objects.push({id:Date.now(),name:val('oName'),address:val('oAddress'),note:val('oNote')});save()})}
+function renderObjects(){$('objectsTable').innerHTML=db.objects.length?`<div class="table-wrap"><table><thead><tr><th>№</th><th>Obyekt</th><th>Manzil</th><th>Ishchilar</th><th>Izoh</th><th></th></tr></thead><tbody>${db.objects.map((o,i)=>`<tr><td>${i+1}</td><td><b>${esc(o.name)}</b></td><td>${esc(o.address||'—')}</td><td>${db.workers.filter(w=>w.object===o.name&&w.active).length}</td><td>${esc(o.note||'—')}</td><td><button class="btn red small" onclick="deleteObject(${o.id})">O‘chirish</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Hozircha obyektlar yo‘q.</div>'}
+async function deleteObject(id){
+  if(!confirm('Obyektni o‘chirasizmi?'))return;
+  try{
+    if(cloudReady&&supabaseClient){const {error}=await supabaseClient.from('objects').delete().eq('id',id);if(error)throw error;}
+    db.objects=db.objects.filter(o=>o.id!==id);save();
+  }catch(e){alert('Obyektni o‘chirishda xato: '+e.message)}
+}
+function renderDashboard(){let active=db.workers.filter(w=>w.active),present=db.attendance.filter(a=>a.date===today()&&['present','late'].includes(a.status)).length,inc=db.finance.filter(x=>x.type==='in').reduce((s,x)=>s+x.amount,0),out=db.finance.filter(x=>x.type==='out').reduce((s,x)=>s+x.amount,0);$('sWorkers').textContent=active.length;$('sPresent').textContent=present;$('sOut').textContent=money(out);$('sIn').textContent=money(inc);let todays=db.attendance.filter(a=>a.date===today());$('dashAttendance').innerHTML=active.length?`<div class="muted" style="font-size:13px">Belgilangan: ${todays.length} / ${active.length} nafar</div><div style="margin-top:12px">${active.slice(0,6).map(w=>{let a=todays.find(x=>x.workerId===w.id);return `<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)"><span>${esc(w.name)}</span><span class="pill ${a?.status==='present'?'green':a?.status==='late'?'amber':a?.status==='absent'?'red':''}">${a?.status==='present'?'Keldi':a?.status==='late'?'Kechikdi':a?.status==='absent'?'Kelmagan':a?.status==='excused'?'Sababli':'Belgilanmagan'}</span></div>`}).join('')}</div>`:'<div class="empty">Ishchilar ro‘yxati bo‘sh.</div>';$('dashFinance').innerHTML=db.finance.length?`<div class="table-wrap"><table><thead><tr><th>Sana</th><th>Amal</th><th>Izoh</th><th>Summa</th></tr></thead><tbody>${db.finance.slice(0,5).map(x=>`<tr><td>${esc(x.date)}</td><td>${x.type==='in'?'Pul oldim':'Pul berdim'}</td><td>${esc(x.note||x.person||'—')}</td><td class="${x.type==='in'?'money-in':'money-out'}">${money(x.amount)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Hali operatsiya yo‘q.</div>'}
+function renderReports(){
+  const date=$('reportDate')?.value||today();
+  if($('reportDate'))$('reportDate').value=date;
+  const dayAtt=db.attendance.filter(a=>a.date===date);
+  const dayFin=db.finance.filter(f=>f.date===date);
+  const present=dayAtt.filter(a=>['present','late'].includes(a.status)).length;
+  const absent=dayAtt.filter(a=>a.status==='absent').length;
+  const excused=dayAtt.filter(a=>a.status==='excused').length;
+  const given=dayFin.filter(f=>f.type==='out').reduce((sum,f)=>sum+Number(f.amount||0),0);
+  const received=dayFin.filter(f=>f.type==='in').reduce((sum,f)=>sum+Number(f.amount||0),0);
+  const active=db.workers.filter(w=>w.active);
+  const transactions=dayFin.slice().sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+  $('reportContent').innerHTML=`
+    <div class="stats">
+      <div class="stat"><div class="stat-top">Kelgan / kechikkan</div><strong>${present}</strong></div>
+      <div class="stat"><div class="stat-top">Kelmagan</div><strong>${absent}</strong></div>
+      <div class="stat"><div class="stat-top">Pul berdim</div><strong style="font-size:19px">${money(given)}</strong></div>
+      <div class="stat"><div class="stat-top">Pul oldim</div><strong style="font-size:19px">${money(received)}</strong></div>
+    </div>
+    <h3 style="margin:20px 0 10px">1. Kunlik davomat</h3>
+    <div class="table-wrap"><table><thead><tr><th>№</th><th>Ishchi</th><th>Kasbi</th><th>Holati</th><th>Ishdan ketdi</th></tr></thead><tbody>
+    ${active.map((w,i)=>{const a=dayAtt.find(x=>x.workerId===w.id);const st=a?.status;return `<tr><td>${i+1}</td><td>${esc(w.name)}</td><td>${esc(w.role||'—')}</td><td>${st==='present'?'<span class="pill green">Keldi</span>':st==='late'?'<span class="pill amber">Kechikdi</span>':st==='absent'?'<span class="pill red">Kelmagan</span>':st==='excused'?'<span class="pill amber">Sababli</span>':'Belgilanmagan'}</td><td>${esc(a?.left||'—')}</td></tr>`}).join('')||'<tr><td colspan="5">Ishchilar yo‘q</td></tr>'}
+    </tbody></table></div>
+    <h3 style="margin:22px 0 10px">2. Pul operatsiyalari — har biri alohida</h3>
+    <div class="table-wrap"><table><thead><tr><th>№</th><th>Vaqt</th><th>Ishchi</th><th>Amal</th><th>Summa</th><th>Izoh</th></tr></thead><tbody>
+    ${transactions.map((f,i)=>`<tr><td>${i+1}</td><td>${esc(f.time||'—')}</td><td><b>${esc(f.person||db.workers.find(w=>w.id===f.workerId)?.name||'—')}</b></td><td><span class="pill ${f.type==='in'?'green':'red'}">${f.type==='in'?'Pul oldim':'Pul berdim'}</span></td><td class="${f.type==='in'?'money-in':'money-out'}">${money(f.amount)}</td><td>${esc(f.note||'Izoh kiritilmagan')}</td></tr>`).join('')||'<tr><td colspan="6">Bu sanada pul operatsiyasi kiritilmagan.</td></tr>'}
+    </tbody></table></div>
+    <div class="panel" style="margin-top:16px;background:#fbfcfb;box-shadow:none">
+      <b>Kun yakuni</b>
+      <div style="display:flex;justify-content:space-between;padding:8px 0"><span class="muted">Jami pul berdim (${transactions.filter(f=>f.type==='out').length} ta operatsiya)</span><b class="money-out">${money(given)}</b></div>
+      <div style="display:flex;justify-content:space-between;padding:8px 0"><span class="muted">Jami pul oldim (${transactions.filter(f=>f.type==='in').length} ta operatsiya)</span><b class="money-in">${money(received)}</b></div>
+      <div style="display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)"><span><b>Kunlik sof chiqim</b></span><b>${money(given-received)}</b></div>
+      <div class="muted" style="font-size:12px;margin-top:8px">Sababli kelmaganlar: ${excused} nafar · Davomat qaydlari: ${dayAtt.length} ta · Pul yozuvlari: ${dayFin.length} ta</div>
+    </div>
+    <h3 style="margin:22px 0 10px">3. Ishchilar bo‘yicha umumiy hisob-kitob</h3>
+    <div class="table-wrap"><table><thead><tr><th>Ishchi</th><th>Ishlagan kun</th><th>Hisoblangan haq</th><th>Berilgan</th><th>Qolgan haq / qarz</th></tr></thead><tbody>
+    ${active.map(w=>{let l=workerLedger(w);return `<tr><td>${esc(w.name)}</td><td>${l.days}</td><td>${money(l.earned)}</td><td>${money(l.paid)}</td><td><b>${money(l.balance)}</b></td></tr>`}).join('')||'<tr><td colspan="5">Ishchilar yo‘q</td></tr>'}
+    </tbody></table></div>
+    <p class="muted" style="font-size:12px;margin-top:12px">Hisobot sanasi: ${esc(date)}. Pul operatsiyalari alohida yozuvlar sifatida saqlanadi.</p>`;
+}
+
+function csvCell(v){
+  const x=String(v??'');
+  return '"'+x.replace(/"/g,'""')+'"';
+}
+function downloadCSV(filename,rows){
+  const csv='\uFEFF'+rows.map(row=>row.map(csvCell).join(';')).join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=filename;
+  document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+function exportDailyExcel(){
+  const date=$('reportDate')?.value||today();
+  const att=db.attendance.filter(a=>a.date===date);
+  const fin=db.finance.filter(f=>f.date===date).slice().sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+  const rows=[
+    ['AYUBXON-PRORAP — KUNLIK HISOBOT'],['Sana',date],[],
+    ['DAVOMAT'],['№','Ishchi','Kasbi','Holati','Kelish vaqti','Ketish vaqti','Izoh'],
+    ...db.workers.filter(w=>w.active).map((w,i)=>{const a=att.find(x=>x.workerId===w.id);const st={present:'Keldi',late:'Kechikdi',absent:'Kelmagan',excused:'Sababli'}[a?.status]||'Belgilanmagan';return [i+1,w.name,w.role||'',st,a?.arrival||'',a?.left||'',a?.note||''];}),
+    [],['PUL OLDI-BERDI'],['№','Vaqt','Ishchi','Amal','Summa (so‘m)','Izoh'],
+    ...fin.map((f,i)=>[i+1,f.time||'',f.person||db.workers.find(w=>w.id===f.workerId)?.name||'',f.type==='in'?'Pul oldim':'Pul berdim',Number(f.amount)||0,f.note||'']),
+    [],['KUN YAKUNI'],['Jami pul berdim',fin.filter(f=>f.type==='out').reduce((a,f)=>a+(Number(f.amount)||0),0)],
+    ['Jami pul oldim',fin.filter(f=>f.type==='in').reduce((a,f)=>a+(Number(f.amount)||0),0)],
+    [],['ISHCHILAR HISOB-KITOBI'],['Ishchi','Ishlagan kun','Hisoblangan haq','Berilgan','Qolgan haq / qarz'],
+    ...db.workers.filter(w=>w.active).map(w=>{const l=workerLedger(w);return [w.name,l.days,l.earned,l.paid,l.balance];})
+  ];
+  downloadCSV('AYUBXON_PRORAP_kunlik_hisobot_'+date+'.csv',rows);
+}
+function exportAttendanceExcel(){
+  const date=$('reportDate')?.value||today();
+  const att=db.attendance.filter(a=>a.date===date);
+  const rows=[['Sana',date],['№','Ishchi','Kasbi','Holati','Kelish vaqti','Ketish vaqti','Izoh'],
+    ...db.workers.filter(w=>w.active).map((w,i)=>{const a=att.find(x=>x.workerId===w.id);return [i+1,w.name,w.role||'',({present:'Keldi',late:'Kechikdi',absent:'Kelmagan',excused:'Sababli'}[a?.status]||'Belgilanmagan'),a?.arrival||'',a?.left||'',a?.note||''];})];
+  downloadCSV('AYUBXON_PRORAP_davomat_'+date+'.csv',rows);
+}
+function exportPaymentsExcel(){
+  const date=$('reportDate')?.value||today();
+  const fin=db.finance.filter(f=>f.date===date).slice().sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+  const rows=[['Sana',date],['№','Vaqt','Ishchi','Amal','Summa (so‘m)','Izoh'],
+    ...fin.map((f,i)=>[i+1,f.time||'',f.person||db.workers.find(w=>w.id===f.workerId)?.name||'',f.type==='in'?'Pul oldim':'Pul berdim',Number(f.amount)||0,f.note||''])];
+  downloadCSV('AYUBXON_PRORAP_pul_oldi_berdi_'+date+'.csv',rows);
+}
+
+function renderAll(){renderWorkers();renderAttendance();renderFinance();renderObjects();renderDashboard();renderReports()}
+$('today').textContent=new Date().toLocaleDateString('uz-UZ',{weekday:'long',year:'numeric',month:'long',day:'numeric'});$('attDate').value=today();if($('reportDate'))$('reportDate').value=today();renderAll();startCloudApp();
+</script>
+</body>
+</html>
